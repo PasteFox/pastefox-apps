@@ -1,0 +1,17 @@
+<Page x:Class="PasteFox.Desktop.Views.Pages.ExplorePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent" Foreground="{StaticResource Text0Brush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24" MaxWidth="860">
+            <TextBlock Text="Explore" FontSize="20" FontWeight="Bold" Margin="0,0,0,4" />
+            <TextBlock Text="Browse public pastes" FontSize="12"
+                       Foreground="{StaticResource Text3Brush}" Margin="0,0,0,16" />
+
+            <TextBlock x:Name="StatusText" FontSize="11" Foreground="{StaticResource Text3Brush}"
+                       Margin="0,0,0,8" />
+            <StackPanel x:Name="ListContent" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

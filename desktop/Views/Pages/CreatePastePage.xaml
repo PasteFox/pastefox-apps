@@ -1,0 +1,98 @@
+<Page x:Class="PasteFox.Desktop.Views.Pages.CreatePastePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent" Foreground="{StaticResource Text0Brush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24" MaxWidth="860">
+            <TextBlock Text="New Paste" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" />
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="200" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="TITLE" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="TitleBox" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="LANGUAGE" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="LanguageBox" SelectedIndex="0">
+                        <ComboBoxItem Content="Auto-detect" Tag="" />
+                        <ComboBoxItem Content="JavaScript" Tag="javascript" />
+                        <ComboBoxItem Content="TypeScript" Tag="typescript" />
+                        <ComboBoxItem Content="Python" Tag="python" />
+                        <ComboBoxItem Content="Java" Tag="java" />
+                        <ComboBoxItem Content="C#" Tag="csharp" />
+                        <ComboBoxItem Content="Go" Tag="go" />
+                        <ComboBoxItem Content="Rust" Tag="rust" />
+                        <ComboBoxItem Content="HTML" Tag="html" />
+                        <ComboBoxItem Content="CSS" Tag="css" />
+                        <ComboBoxItem Content="SQL" Tag="sql" />
+                        <ComboBoxItem Content="JSON" Tag="json" />
+                        <ComboBoxItem Content="Bash" Tag="bash" />
+                        <ComboBoxItem Content="Plain Text" Tag="plaintext" />
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="CONTENT" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="ContentBox" AcceptsReturn="True" AcceptsTab="True"
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Height="260" FontFamily="Cascadia Code, Consolas" FontSize="12"
+                     KeyDown="ContentBox_KeyDown" AllowDrop="True"
+                     PreviewDragOver="ContentBox_DragOver" PreviewDrop="ContentBox_Drop" />
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="VISIBILITY" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="VisibilityBox" SelectedIndex="1">
+                        <ComboBoxItem Content="Public" Tag="PUBLIC" />
+                        <ComboBoxItem Content="Unlisted" Tag="UNLISTED" />
+                        <ComboBoxItem Content="Private" Tag="PRIVATE" />
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="EXPIRATION" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="ExpirationBox" SelectedIndex="0">
+                        <ComboBoxItem Content="Never" Tag="never" />
+                        <ComboBoxItem Content="10 Minutes" Tag="10m" />
+                        <ComboBoxItem Content="1 Hour" Tag="1h" />
+                        <ComboBoxItem Content="1 Day" Tag="1d" />
+                        <ComboBoxItem Content="7 Days" Tag="7d" />
+                        <ComboBoxItem Content="30 Days" Tag="30d" />
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="EFFECT" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="EffectBox" SelectedIndex="0">
+                        <ComboBoxItem Content="None" Tag="NONE" />
+                        <ComboBoxItem Content="Matrix" Tag="MATRIX" />
+                        <ComboBoxItem Content="Confetti" Tag="CONFETTI" />
+                        <ComboBoxItem Content="Typewriter" Tag="TYPEWRITER" />
+                        <ComboBoxItem Content="Glitch" Tag="GLITCH" />
+                        <ComboBoxItem Content="Blur" Tag="BLUR" />
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Button Style="{StaticResource BtnPrimary}" Content="Create Paste"
+                        Click="Create_Click" Margin="0,0,8,0" />
+                <Button Style="{StaticResource BtnBase}" Content="From Clipboard"
+                        Click="FromClipboard_Click" />
+            </StackPanel>
+
+            <TextBlock x:Name="StatusText" FontSize="11" Margin="0,10,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
