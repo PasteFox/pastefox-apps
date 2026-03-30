@@ -1,0 +1,35 @@
+name: Feature Request
+description: Suggest a feature for a PasteFox app
+labels: [ "enhancement" ]
+body:
+- type: dropdown
+  id: app
+  attributes:
+    label: App
+    options:
+    - Desktop (Windows)
+    - Mobile (iOS)
+    - Mobile (Android)
+    - All Apps
+  validations:
+    required: true
+
+- type: textarea
+  id: description
+  attributes:
+    label: Description
+    description: What feature would you like?
+  validations:
+    required: true
+
+- type: textarea
+  id: usecase
+  attributes:
+    label: Use Case
+    description: Why is this feature useful?
+
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternatives
+    description: Any workarounds or alternative solutions?

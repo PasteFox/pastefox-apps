@@ -1,0 +1,58 @@
+name: Release Desktop
+
+on:
+  push:
+    tags: [ 'desktop-v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore
+      run: dotnet restore
+
+    - name: Publish (self-contained)
+      run: dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+
+    - name: Get version from tag
+      id: version
+      shell: bash
+      run: echo "version=${GITHUB_REF#refs/tags/desktop-v}" >> $GITHUB_OUTPUT
+
+    - name: Create ZIP
+      shell: pwsh
+      run: Compress-Archive -Path publish/* -DestinationPath "PasteFox-Desktop-v${{ steps.version.outputs.version }}-win-x64.zip"
+
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        name: "PasteFox Desktop v${{ steps.version.outputs.version }}"
+        body: |
+          ## PasteFox Desktop v${{ steps.version.outputs.version }}
+
+          ### Download
+          Download the ZIP, extract, and run `PasteFox.exe`.
+
+          ### Requirements
+          - Windows 10 or later (x64)
+
+          ### Changes
+          See [CHANGELOG](https://github.com/PasteFox/pastefox-apps/blob/main/desktop/CHANGELOG.md)
+        files: |
+          desktop/PasteFox-Desktop-v${{ steps.version.outputs.version }}-win-x64.zip
+        draft: false
+        prerelease: false

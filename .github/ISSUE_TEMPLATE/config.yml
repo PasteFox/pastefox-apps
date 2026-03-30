@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+- name: PasteFox Website
+  url: https://pastefox.com
+  about: Visit the PasteFox website
+- name: API Documentation
+  url: https://pastefox.com/docs/api
+  about: Read the API documentation
+- name: Discord
+  url: https://discord.gg/pastefox
+  about: Join our Discord community
