@@ -69,6 +69,10 @@ public class ApiService
 
     // ── Auth Flow ──
 
+    // Secret returned by /initiate; only this app instance can collect the
+    // token with it, even if the browser URL (which carries the code) leaks.
+    private string _pollSecret = "";
+
     public async Task<(bool Success, string Code, string AuthUrl, string Error)> StartDesktopAuth()
     {
         try
@@ -80,6 +84,7 @@ public class ApiService
             {
                 var code = json["data"]?["code"]?.GetValue<string>() ?? "";
                 var authUrl = json["data"]?["authUrl"]?.GetValue<string>() ?? "";
+                _pollSecret = json["data"]?["pollSecret"]?.GetValue<string>() ?? "";
                 return (true, code, authUrl, "");
             }
             return (false, "", "", json?["error"]?.GetValue<string>() ?? "Server error");
@@ -92,7 +97,11 @@ public class ApiService
         try
         {
             var url = $"{_baseUrl}/api/auth/desktop/poll?code={Uri.EscapeDataString(code)}";
-            var json = await _http.GetFromJsonAsync<JsonNode>(url);
+            using var req = new HttpRequestMessage(HttpMethod.Get, url);
+            if (!string.IsNullOrEmpty(_pollSecret))
+                req.Headers.Add("X-Desktop-Poll-Secret", _pollSecret);
+            using var res = await _http.SendAsync(req);
+            var json = await res.Content.ReadFromJsonAsync<JsonNode>();
             var status = json?["data"]?["status"]?.GetValue<string>() ?? "error";
             var token = json?["data"]?["token"]?.GetValue<string>();
             var user = json?["data"]?["user"];
