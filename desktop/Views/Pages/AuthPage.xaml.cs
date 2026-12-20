@@ -79,12 +79,12 @@ public partial class AuthPage : Page
             await Task.Delay(800);
             _main.NavigateTo("dashboard");
         }
-        else if (status is "expired" or "revoked")
+        else if (status is "expired" or "revoked" or "consumed" or "invalid")
         {
             StopPolling();
             UrlBox.Visibility = Visibility.Collapsed;
             CancelBtn.Visibility = Visibility.Collapsed;
-            ShowStep(status == "revoked" ? "Authorization cancelled" : "Code expired",
+            ShowStep(status == "revoked" ? "Authorization cancelled" : status == "expired" ? "Code expired" : "Sign-in failed",
                 status == "revoked" ? "Cancelled from the browser." : "Please try again.",
                 false, isError: true, showRetry: true);
         }
